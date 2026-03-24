@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Study Planner</title>
+<style>
+body{font-family:Arial, sans-serif;margin:0;background:#f4f7fb}
+header{background:#2f6fed;color:white;padding:15px;text-align:center}
+nav{display:flex;justify-content:space-around;background:white;padding:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
+nav a{text-decoration:none;color:#2f6fed;font-weight:bold}
+.container{padding:20px}
+.card{background:white;border-radius:12px;padding:15px;margin-bottom:15px;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+button{background:#2f6fed;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+input,select{padding:8px;margin-top:5px;margin-bottom:10px;width:100%}
+.task{display:flex;justify-content:space-between;margin-top:8px}
+.completed{text-decoration:line-through;color:gray}
+</style>
+</head>
+<body>
+<header>
+<h1>Study Planner</h1>
+</header><nav>
+<a href="#">Dashboard</a>
+<a href="#tasks">Homework</a>
+<a href="#subjects">Subjects</a>
+<a href="#notes">Notes</a>
+</nav><div class="container"><div class="card">
+<h2>Add Homework</h2>
+<input id="taskInput" placeholder="Enter homework" />
+<input id="dateInput" type="date" />
+<button onclick="addTask()">Add Task</button>
+</div><div class="card" id="tasks">
+<h2>Homework List</h2>
+<div id="taskList"></div>
+</div><div class="card" id="subjects">
+<h2>Subjects</h2>
+<ul>
+<li>Mathematics</li>
+<li>English</li>
+<li>Science</li>
+<li>ICT</li>
+</ul>
+</div><div class="card" id="notes">
+<h2>Study Notes</h2>
+<textarea placeholder="Write your notes here..." style="width:100%;height:100px"></textarea>
+</div></div><script>
+function addTask(){
+const taskInput=document.getElementById('taskInput');
+const dateInput=document.getElementById('dateInput');
+if(taskInput.value==='')return;
+
+const task=document.createElement('div');
+task.className='task';
+
+task.innerHTML=`
+<span>${taskInput.value} (Due: ${dateInput.value})</span>
+<button onclick="completeTask(this)">Done</button>
+`;
+
+document.getElementById('taskList').appendChild(task);
+
+taskInput.value='';
+dateInput.value='';
+}
+
+function completeTask(btn){
+btn.parentElement.querySelector('span').classList.toggle('completed');
+}
+</script></body>
+</html>
